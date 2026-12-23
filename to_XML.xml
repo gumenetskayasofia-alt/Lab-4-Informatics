@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schedule>
+  <item>
+    <day_of_the_week>"Вторник"</day_of_the_week>
+    <title>"Алгебра и алгоритмы"</title>
+    <type>"Практика"</type>
+    <time>"08:10 - 09:40"</time>
+    <teacher>"Туркин Игорь Владимирович"</teacher>
+    <place>"Кронверкский пр., д. 49, лит.А, ауд. 1320"</place>
+  </item>
+  <item>
+    <day_of_the_week>"Вторник"</day_of_the_week>
+    <title>"Математический анализ"</title>
+    <type>"Практика"</type>
+    <time>"09:50 - 11:20"</time>
+    <teacher>"Туркин Игорь Владимирович"</teacher>
+    <place>"Кронверкский пр., д. 49, лит.А, ауд. 1320"</place>
+  </item>
+  <item>
+    <day_of_the_week>"Вторник"</day_of_the_week>
+    <title>"Алгебра и алгоритмы"</title>
+    <type>"Лекция"</type>
+    <time>"11:30 13:00"</time>
+    <teacher>"Беспалов Владимир Владимирович"</teacher>
+    <place>"Кронверкский пр., д. 49, лит.А, ауд. 1419"</place>
+  </item>
+  <item>
+    <day_of_the_week>"Вторник"</day_of_the_week>
+    <title>"Математический анализ"</title>
+    <type>"Лекция"</type>
+    <time>"13:30 - 15:00"</time>
+    <teacher>"Беспалов Владимир Владимирович"</teacher>
+    <place>"Кронверкский пр., д. 49, лит.А, ауд. 1419"</place>
+  </item>
+  <item>
+    <day_of_the_week>"Четверг"</day_of_the_week>
+    <title>"История русской культуры в контексте мировой культуры"</title>
+    <type>"Практика"</type>
+    <time>"09:50 - 11:20"</time>
+    <teacher>"Щеглова Иванна Павловна"</teacher>
+    <place>"Кронверкский пр., д. 49, лит.А, ауд. 2336"</place>
+  </item>
+  <item>
+    <day_of_the_week>"Четверг"</day_of_the_week>
+    <title>"История русской культуры в контексте мировой культуры"</title>
+    <type>"Лекция"</type>
+    <time>"11:30 - 13:00"</time>
+    <teacher>"Жиркова Галина Петровна"</teacher>
+    <place>"Кронверкский пр., д. 49, лит.А, ауд. 2403"</place>
+  </item>
+</schedule>
