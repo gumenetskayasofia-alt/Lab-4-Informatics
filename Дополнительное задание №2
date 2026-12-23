@@ -1,0 +1,12 @@
+import hcl2
+import yaml
+
+HCL_FILE = "from_HCL.hcl"
+YAML_FILE = "to_YAML.yaml"
+
+with open(HCL_FILE, "r", encoding="utf-8") as f_HCL:
+    data = hcl2.load(f_HCL)
+
+schedule = data["locals"][0]["schedule"]
+with open(YAML_FILE, "w", encoding="utf-8") as f_YAML:
+    yaml.safe_dump(data, f_YAML, allow_unicode=True, default_flow_style=False, sort_keys=False)
