@@ -1,0 +1,124 @@
+def parse_file(file_name, container, type):
+    body = {}
+    error_checking = False
+    stack = [('dict', body)]
+
+    new_file = open(file_name, 'r', encoding='utf8')
+    lines = [line.strip() for line in new_file]
+
+    for raw in lines:
+        line = raw[:-1].strip() if raw.endswith(',') else raw
+        if not line:
+            continue
+
+        type, container = stack[-1]
+
+        def open_dictionary(name, container, type):
+            nonlocal error_checking
+            if type == 'list':
+                new_dictionary = {}
+                container.append(new_dictionary)
+                stack.append(('dict', new_dictionary))
+                return
+            if not name:
+                print("Error: name is empty")
+                error_checking = True
+                stack.append(('dict', {}))
+                return
+            if name in container:
+                print("Error: name for key is duplicated: ", name)
+                error_checking = True
+            new_dictionary = {}
+            container[name] = new_dictionary
+            stack.append(('dict', new_dictionary))
+
+        if line in ('{', '}'):
+            if line == '{':
+                if type == 'list':
+                    open_dictionary('', container, type)
+                else:
+                    print('Unnamed section')
+                    error_checking = True
+                    stack.append(('dict', {}))
+            else:
+                if len(stack) > 1 and stack[-1][0] == 'dict':
+                    stack.pop()
+                else:
+                    print('Error: unexpected "}"')
+                    error_checking = True
+            continue
+
+        if line in ('[', ']'):
+            if line == '[':
+                print('Error: unexpected "[')
+                error_checking = True
+            else:
+                if len(stack) > 1 and stack[-1][0] == 'list':
+                    stack.pop()
+                else:
+                    print('Error: unexpected "]"')
+                    error_checking = True
+            continue
+
+        if line.endswith('{'):
+            name = line[:-1].strip()
+            if name.endswith('='):
+                name = name[:-1].strip()
+            open_dictionary(name, container, type)
+            continue
+
+        if line.endswith('['):
+            key = line[:-1].strip()
+            if key.endswith('='):
+                key = key[:-1].strip()
+            if type != 'dict' or not key:
+                print('Error: bad list start')
+                error_checking = True
+                stack.append(('list', []))
+            if key in container:
+                print('Error: key is duplicated: ', key)
+                error_checking = True
+            new_list = []
+            container[key] = new_list
+            stack.append(('list', new_list))
+            continue
+
+        if '=' in line:
+            attribute_key, attribute_value = list(map(str.strip, line.split('=', 1)))
+            if attribute_key.startswith('"') and attribute_value.endswith('"') and len(attribute_value) >= 2:
+                attribute_value = attribute_value[1:-1]
+            if attribute_key == '':
+                print("Error: key is empty")
+                error_checking = True
+            elif attribute_value == '':
+                print("Error: value is empty")
+                error_checking = True
+            elif type != 'dict':
+                print('Error: attribute outside of dictionary')
+                error_checking = True
+            elif attribute_key in container:
+                print('Error: key is duplicated: ', attribute_key)
+                error_checking = True
+            else:
+                container[attribute_key] = attribute_value
+
+        else:
+            print('Error: invalid line')
+            error_checking = True
+
+    if len(stack) > 1:
+        print('Error: unclosed blocks remain')
+        error_checking = True
+
+    return body, error_checking
+
+
+data, error_checking = parse_file('from_HCL.hcl', '', '')
+
+if not error_checking and list(data.keys()) == ['locals'] and 'schedule' in data['locals']:
+    schedule = data['locals']['schedule']
+    print('File was successfully parsed')
+    print(data)
+
+else:
+    print('Unexpected error. Parsing is not possible')
